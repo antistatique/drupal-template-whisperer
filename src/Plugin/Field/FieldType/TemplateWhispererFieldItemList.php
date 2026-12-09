@@ -2,7 +2,9 @@
 
 namespace Drupal\template_whisperer\Plugin\Field\FieldType;
 
+use Drupal\Core\Entity\EntityStorageInterface;
 use Drupal\Core\Field\FieldItemList;
+use Drupal\template_whisperer\TemplateWhispererSuggestionUsage;
 
 /**
  * Represents a list of Template Whisperer field items.
@@ -32,8 +34,8 @@ class TemplateWhispererFieldItemList extends FieldItemList {
 
     // The field stores the ID of the suggestion entity, which may differ from
     // its suggestion.
-    $twSuggestionStorage = \Drupal::service('entity_type.manager')->getStorage('template_whisperer_suggestion');
-    $twSuggestionUsage = \Drupal::service('template_whisperer.suggestion.usage');
+    $twSuggestionStorage = $this->getSuggestionStorage();
+    $twSuggestionUsage = $this->getSuggestionUsage();
 
     foreach ($original->getTranslation($langcode)->get($this->getName()) as $item) {
       $suggestion = $item->target_id ? $twSuggestionStorage->load($item->target_id) : NULL;
@@ -43,6 +45,26 @@ class TemplateWhispererFieldItemList extends FieldItemList {
     }
 
     return $result;
+  }
+
+  /**
+   * Gets the Template Whisperer suggestion storage.
+   *
+   * @return \Drupal\Core\Entity\EntityStorageInterface
+   *   The suggestion storage.
+   */
+  protected function getSuggestionStorage(): EntityStorageInterface {
+    return \Drupal::entityTypeManager()->getStorage('template_whisperer_suggestion');
+  }
+
+  /**
+   * Gets the Template Whisperer suggestion usage service.
+   *
+   * @return \Drupal\template_whisperer\TemplateWhispererSuggestionUsage
+   *   The suggestion usage service.
+   */
+  protected function getSuggestionUsage(): TemplateWhispererSuggestionUsage {
+    return \Drupal::service('template_whisperer.suggestion.usage');
   }
 
 }
