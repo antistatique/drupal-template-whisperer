@@ -12,8 +12,6 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests the Template Whisperer twig extensions.
- *
- * @group template_whisperer
  */
 #[CoversClass(TwigExtension::class)]
 #[CoversMethod(TwigExtension::class, 'getEntitiesFromSuggestion')]

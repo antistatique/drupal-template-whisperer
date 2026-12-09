@@ -12,8 +12,6 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests the suggestion usage maintained by the Template Whisperer field.
- *
- * @group template_whisperer
  */
 #[CoversClass(TemplateWhispererFieldItem::class)]
 #[CoversClass(TemplateWhispererFieldItemList::class)]

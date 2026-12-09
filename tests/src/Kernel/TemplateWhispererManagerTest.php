@@ -12,8 +12,6 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests the Template Whisperer Manager.
- *
- * @group template_whisperer
  */
 #[CoversClass(TemplateWhispererManager::class)]
 #[CoversMethod(TemplateWhispererManager::class, 'getFieldSuggestions')]

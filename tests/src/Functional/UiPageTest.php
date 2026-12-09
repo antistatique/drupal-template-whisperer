@@ -7,9 +7,6 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests event info pages and links.
- *
- * @group template_whisperer_functional
- * @group template_whisperer
  */
 #[Group('template_whisperer_functional_page')]
 #[Group('template_whisperer_functional')]

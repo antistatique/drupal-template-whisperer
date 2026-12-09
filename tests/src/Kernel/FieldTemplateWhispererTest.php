@@ -18,8 +18,6 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * our custom field type.
  *
  * @see \Drupal\KernelTests\KernelTestBase
- *
- * @group template_whisperer
  */
 #[Group('template_whisperer_kernel_page')]
 #[Group('template_whisperer_kernel')]
@@ -131,8 +129,6 @@ class FieldTemplateWhispererTest extends FieldKernelTestBase {
 
   /**
    * Test multiple access scenarios for the template whisperer field.
-   *
-   * @dataProvider providerTestTemaplteWhispererFieldAccess
    */
   #[DataProvider('providerTestTemaplteWhispererFieldAccess')]
   public function testTemaplteWhispererFieldAccess($permissions, $scenarios) {
