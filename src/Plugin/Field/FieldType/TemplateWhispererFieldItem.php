@@ -2,12 +2,15 @@
 
 namespace Drupal\template_whisperer\Plugin\Field\FieldType;
 
+use Drupal\Core\Entity\EntityStorageInterface;
 use Drupal\Core\Field\Attribute\FieldType;
 use Drupal\Core\Field\FieldItemBase;
 use Drupal\Core\Field\FieldStorageDefinitionInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\TypedData\DataDefinition;
+use Drupal\template_whisperer\TemplateWhispererManager;
+use Drupal\template_whisperer\TemplateWhispererSuggestionUsage;
 
 /**
  * Plugin implementation of the 'template_whisperer' field type.
@@ -75,8 +78,7 @@ class TemplateWhispererFieldItem extends FieldItemBase {
   public function referencedEntities() {
     $referenced_entities = [];
     if ($this->get('target_id')) {
-      $twSuggestionStorage = \Drupal::service('entity_type.manager')->getStorage('template_whisperer_suggestion');
-      $entity = $twSuggestionStorage->load($this->get('target_id')->getValue());
+      $entity = $this->getSuggestionStorage()->load($this->get('target_id')->getValue());
 
       if ($entity) {
         $referenced_entities[] = $entity;
@@ -94,8 +96,7 @@ class TemplateWhispererFieldItem extends FieldItemBase {
     $field = $form_state->getFormObject()->getEntity();
     $settings = $this->getSettings();
 
-    $twManager = \Drupal::service('plugin.manager.template_whisperer');
-    $whisperers = $twManager->getList();
+    $whisperers = $this->getTemplateWhispererManager()->getList();
 
     $element['handler'] = [
       '#type'  => 'details',
@@ -126,7 +127,7 @@ class TemplateWhispererFieldItem extends FieldItemBase {
   public function postSave($update) {
     $entity = $this->getEntity();
 
-    $twSuggestionUsage = \Drupal::service('template_whisperer.suggestion.usage');
+    $twSuggestionUsage = $this->getSuggestionUsage();
     if (!$update) {
       // Add a new usage for newly changed suggestions.
       foreach ($this->referencedEntities() as $suggestion) {
@@ -162,7 +163,7 @@ class TemplateWhispererFieldItem extends FieldItemBase {
         foreach ($removed_ids as $removed_id) {
           // The field stores the ID of the suggestion entity, which may
           // differ from its suggestion.
-          $removed_suggestion = \Drupal::service('entity_type.manager')->getStorage('template_whisperer_suggestion')->load($removed_id);
+          $removed_suggestion = $this->getSuggestionStorage()->load($removed_id);
 
           if ($removed_suggestion) {
             $twSuggestionUsage->delete($removed_suggestion, 'template_whisperer', $entity->getEntityTypeId(), $entity->id());
@@ -189,7 +190,7 @@ class TemplateWhispererFieldItem extends FieldItemBase {
     parent::delete();
     $entity = $this->getEntity();
 
-    $twSuggestionUsage = \Drupal::service('template_whisperer.suggestion.usage');
+    $twSuggestionUsage = $this->getSuggestionUsage();
 
     // If a translation is deleted only decrement the suggestion usage by one.
     // If the default translation is deleted remove all suggestion usages
@@ -198,6 +199,36 @@ class TemplateWhispererFieldItem extends FieldItemBase {
     foreach ($this->referencedEntities() as $suggestion) {
       $twSuggestionUsage->delete($suggestion, 'template_whisperer', $entity->getEntityTypeId(), $entity->id(), $count);
     }
+  }
+
+  /**
+   * Gets the Template Whisperer suggestion storage.
+   *
+   * @return \Drupal\Core\Entity\EntityStorageInterface
+   *   The suggestion storage.
+   */
+  protected function getSuggestionStorage(): EntityStorageInterface {
+    return \Drupal::entityTypeManager()->getStorage('template_whisperer_suggestion');
+  }
+
+  /**
+   * Gets the Template Whisperer suggestion usage service.
+   *
+   * @return \Drupal\template_whisperer\TemplateWhispererSuggestionUsage
+   *   The suggestion usage service.
+   */
+  protected function getSuggestionUsage(): TemplateWhispererSuggestionUsage {
+    return \Drupal::service('template_whisperer.suggestion.usage');
+  }
+
+  /**
+   * Gets the Template Whisperer manager.
+   *
+   * @return \Drupal\template_whisperer\TemplateWhispererManager
+   *   The Template Whisperer manager.
+   */
+  protected function getTemplateWhispererManager(): TemplateWhispererManager {
+    return \Drupal::service('plugin.manager.template_whisperer');
   }
 
 }

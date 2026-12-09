@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - docs(readme): update the PHP requirements
+- refactor(field): group the static service calls into getters
 - test(phpunit): drop the docblock annotations duplicated by attributes
 - test(token): cover the TokenHook methods instead of removed functions
 - refactor(services): autowire the services and alias them by class name

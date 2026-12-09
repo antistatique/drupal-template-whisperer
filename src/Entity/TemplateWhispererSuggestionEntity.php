@@ -10,6 +10,7 @@ use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\template_whisperer\Form\TemplateWhispererSuggestionDeleteForm;
 use Drupal\template_whisperer\Form\TemplateWhispererSuggestionForm;
 use Drupal\template_whisperer\TemplateWhispererSuggestionListBuilder;
+use Drupal\template_whisperer\TemplateWhispererSuggestionUsage;
 
 /**
  * Defines the Template Whisperer Suggestion entity.
@@ -102,7 +103,7 @@ class TemplateWhispererSuggestionEntity extends ConfigEntityBase implements Temp
     // The usages follow the entity when its suggestion changes: anything that
     // looked up the new suggestion before must be invalidated. Renders of the
     // previous suggestion depend on this entity, which has just been saved.
-    \Drupal::service('template_whisperer.suggestion.usage')->invalidateUsage((string) $this->getSuggestion());
+    static::getSuggestionUsage()->invalidateUsage((string) $this->getSuggestion());
   }
 
   /**
@@ -111,9 +112,8 @@ class TemplateWhispererSuggestionEntity extends ConfigEntityBase implements Temp
   public static function preDelete(EntityStorageInterface $storage, array $entities) {
     parent::preDelete($storage, $entities);
 
+    $twSuggestionUsage = static::getSuggestionUsage();
     foreach ($entities as $entity) {
-      $twSuggestionUsage = \Drupal::service('template_whisperer.suggestion.usage');
-
       // Delete all remaining references to this suggestion.
       $suggestion_usage = $twSuggestionUsage->listUsage($entity);
       if (!empty($suggestion_usage)) {
@@ -122,6 +122,16 @@ class TemplateWhispererSuggestionEntity extends ConfigEntityBase implements Temp
         }
       }
     }
+  }
+
+  /**
+   * Gets the Template Whisperer suggestion usage service.
+   *
+   * @return \Drupal\template_whisperer\TemplateWhispererSuggestionUsage
+   *   The suggestion usage service.
+   */
+  protected static function getSuggestionUsage(): TemplateWhispererSuggestionUsage {
+    return \Drupal::service('template_whisperer.suggestion.usage');
   }
 
 }
