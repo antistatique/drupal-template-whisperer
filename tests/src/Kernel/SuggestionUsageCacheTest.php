@@ -14,8 +14,6 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests the cacheability of the Template Whisperer suggestion usage.
- *
- * @group template_whisperer
  */
 #[CoversClass(TemplateWhispererSuggestionUsage::class)]
 #[CoversClass(TwigExtension::class)]

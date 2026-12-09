@@ -8,9 +8,6 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Check suggestion tokens replacement.
- *
- * @group template_whisperer_functional
- * @group template_whisperer
  */
 #[CoversFunction('template_whisperer_token_info')]
 #[CoversFunction('template_whisperer_tokens')]

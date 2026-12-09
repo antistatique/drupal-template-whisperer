@@ -8,9 +8,6 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Ensures that Template Whisperer suggestions conditions' block work correctly.
- *
- * @group template_whisperer_functional
- * @group template_whisperer
  */
 #[Group('template_whisperer_functional_block')]
 #[Group('template_whisperer_functional')]

@@ -11,9 +11,6 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  *
  * Verifies that the module help page from hook_help() exists and can be
  * displayed.
- *
- * @group template_whisperer_functional
- * @group template_whisperer
  */
 #[Group('template_whisperer_functional_help')]
 #[Group('template_whisperer_functional')]
