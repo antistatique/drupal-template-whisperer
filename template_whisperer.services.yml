@@ -1,19 +1,22 @@
 services:
+  _defaults:
+    autowire: true
+
   plugin.manager.template_whisperer:
     class: Drupal\template_whisperer\TemplateWhispererManager
-    arguments: ['@entity_type.manager']
+  Drupal\template_whisperer\TemplateWhispererManager: '@plugin.manager.template_whisperer'
 
   template_whisperer.suggestion.usage:
     class: Drupal\template_whisperer\TemplateWhispererSuggestionUsage
-    arguments: ['@database', '@cache_tags.invalidator']
     tags:
       - { name: backend_overridable }
+  Drupal\template_whisperer\TemplateWhispererSuggestionUsage: '@template_whisperer.suggestion.usage'
 
   template_whisperer.twig.extension:
     class: Drupal\template_whisperer\TwigExtension\TwigExtension
-    arguments: ['@plugin.manager.template_whisperer', '@template_whisperer.suggestion.usage', '@renderer']
     tags:
       - { name: twig.extension }
+  Drupal\template_whisperer\TwigExtension\TwigExtension: '@template_whisperer.twig.extension'
 
   Drupal\template_whisperer\Hook\SuggestionsHook:
     class: Drupal\template_whisperer\Hook\SuggestionsHook
