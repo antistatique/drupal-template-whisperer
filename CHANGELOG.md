@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - docs(readme): update the PHP requirements
 
+### Removed
+- ci: remove PHP Copy/Paste Detector (phpcpd)
+
 ### Fixed
 - fix(field): release the suggestion usage when the Template Whisperer field of an entity is emptied
 
