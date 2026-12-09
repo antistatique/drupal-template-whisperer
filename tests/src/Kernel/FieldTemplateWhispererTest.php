@@ -6,6 +6,7 @@ use Drupal\Core\Field\FieldItemInterface;
 use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Tests\field\Kernel\FieldKernelTestBase;
 use Drupal\Tests\user\Traits\UserCreationTrait;
+use Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntity;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -50,12 +51,12 @@ class FieldTemplateWhispererTest extends FieldKernelTestBase {
 
     // Create a default Template Whisperer.
     // Set up our entity_type and user type for the field.
-    $this->suggestions['foo'] = $type_manager->getStorage('template_whisperer_suggestion')->create([
+    $this->suggestions['foo'] = TemplateWhispererSuggestionEntity::create([
       'id'         => 'foo',
       'name'       => 'Foo',
       'suggestion' => 'foo',
     ]);
-    $this->suggestions['bar'] = $type_manager->getStorage('template_whisperer_suggestion')->create([
+    $this->suggestions['bar'] = TemplateWhispererSuggestionEntity::create([
       'id'         => 'bar',
       'name'       => 'Bar',
       'suggestion' => 'bar',

@@ -65,7 +65,9 @@ final class TemplateWhispererManager {
       ->range(0, 1)
       ->execute();
 
-    return $id ? $storage->load(current($id)) : NULL;
+    /** @var \Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntity|null $entity */
+    $entity = $id ? $storage->load(current($id)) : NULL;
+    return $entity;
   }
 
   /**

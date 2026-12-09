@@ -75,6 +75,7 @@ class SuggestionUsageTest extends KernelTestBase {
    *   The saved entity.
    */
   protected function createEntityUsing(string $suggestion): ContentEntityInterface {
+    /** @var \Drupal\Core\Entity\ContentEntityInterface $entity */
     $entity = $this->container->get('entity_type.manager')->getStorage('entity_test')->create([
       'field_template_whisperer' => $suggestion,
     ]);
