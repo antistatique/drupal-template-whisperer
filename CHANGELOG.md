@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - fix(field): release the suggestion usage when the Template Whisperer field of an entity is emptied
+- fix(usage): show the label of any entity type in the usage page
 
 ## [4.1.3] - 2026-11-24
 ### Added
