@@ -44,7 +44,7 @@ final class TwigExtension extends AbstractExtension {
   }
 
   /**
-   * Get the template whisperer entities corresponding to a suggestion.
+   * Get the usages of the template whisperer entity of a suggestion.
    *
    * The cacheability of the suggestion usage is bubbled to the current render
    * context, so the render is invalidated when an entity starts or stops using
@@ -53,8 +53,9 @@ final class TwigExtension extends AbstractExtension {
    * @param string $tw_suggestion
    *   The template whisperer suggestion.
    *
-   * @return \Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntityInterface[]
-   *   A collection of Template whisperer entities.
+   * @return object[]
+   *   The usages of the suggestion, each with the module, type, id and count
+   *   of an entity using it.
    */
   public function getEntitiesFromSuggestion(string $tw_suggestion) {
     $suggestion = $this->twManager->getOneBySuggestion($tw_suggestion);
