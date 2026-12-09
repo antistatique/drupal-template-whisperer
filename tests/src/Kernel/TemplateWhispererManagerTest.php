@@ -31,7 +31,7 @@ class TemplateWhispererManagerTest extends KernelTestBase {
   /**
    * Modules to enable.
    *
-   * @var array
+   * @var string[]
    */
   protected static $modules = [
     'system',
@@ -54,8 +54,6 @@ class TemplateWhispererManagerTest extends KernelTestBase {
     $this->installConfig(['field', 'system']);
     $this->installEntitySchema('template_whisperer_suggestion');
     $this->installSchema('template_whisperer', ['template_whisperer_suggestion_usage']);
-
-    /** @var \Drupal\Core\Entity\EntityTypeManager $entityTypeManager */
     $this->entityTypeManager = $this->container->get('entity_type.manager');
 
     // Create 1 default Template Whisperer.

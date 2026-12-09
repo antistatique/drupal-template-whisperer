@@ -2,6 +2,7 @@
 
 namespace Drupal\Tests\template_whisperer\Functional;
 
+use Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntity;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -35,7 +36,7 @@ class UiFieldTest extends TemplateWhispererTestBase {
   /**
    * The article Node for the test.
    *
-   * @var \Drupal\node\Node
+   * @var \Drupal\node\NodeInterface
    */
   protected $article;
 
@@ -63,12 +64,11 @@ class UiFieldTest extends TemplateWhispererTestBase {
     ]);
     $this->drupalLogin($admin_user);
 
-    $this->template = $this->container->get('entity_type.manager')->getStorage('template_whisperer_suggestion')
-      ->create([
-        'id'         => 'googlemap',
-        'name'       => 'Article - GoogleMap',
-        'suggestion' => 'googlemap',
-      ]);
+    $this->template = TemplateWhispererSuggestionEntity::create([
+      'id'         => 'googlemap',
+      'name'       => 'Article - GoogleMap',
+      'suggestion' => 'googlemap',
+    ]);
     $this->template->save();
 
     // Since Drupal 11.4 the standard profile does not ship the Article content

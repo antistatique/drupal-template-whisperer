@@ -3,6 +3,7 @@
 namespace Drupal\Tests\template_whisperer\Functional;
 
 use Drupal\block\BlockInterface;
+use Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntity;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -80,8 +81,6 @@ class ConditionalBlockTest extends TemplateWhispererTestBase {
    */
   protected function setUp(): void {
     parent::setUp();
-
-    /** @var \Drupal\Core\Entity\EntityTypeManager $entityTypeManager */
     $this->entityTypeManager = $this->container->get('entity_type.manager');
 
     // Create and log in an administrative user.
@@ -226,7 +225,7 @@ class ConditionalBlockTest extends TemplateWhispererTestBase {
    */
   protected function setUpSuggestions() {
     $this->suggestions = [];
-    $suggestion = $this->entityTypeManager->getStorage('template_whisperer_suggestion')->create([
+    $suggestion = TemplateWhispererSuggestionEntity::create([
       'id'         => 'timeline',
       'name'       => 'Timeline',
       'suggestion' => 'timeline',
@@ -234,7 +233,7 @@ class ConditionalBlockTest extends TemplateWhispererTestBase {
     $suggestion->save();
     $this->suggestions[] = $suggestion;
 
-    $suggestion = $this->entityTypeManager->getStorage('template_whisperer_suggestion')->create([
+    $suggestion = TemplateWhispererSuggestionEntity::create([
       'id'         => 'story',
       'name'       => 'Story',
       'suggestion' => 'story',

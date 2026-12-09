@@ -36,6 +36,7 @@ final class TemplateWhispererManager {
       ->execute();
 
     if (!empty($ids)) {
+      /** @var \Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntityInterface[] $entities */
       $entities = $storage->loadMultiple($ids);
 
       foreach ($entities as $entity) {
@@ -64,7 +65,9 @@ final class TemplateWhispererManager {
       ->range(0, 1)
       ->execute();
 
-    return $id ? $storage->load(current($id)) : NULL;
+    /** @var \Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntity|null $entity */
+    $entity = $id ? $storage->load(current($id)) : NULL;
+    return $entity;
   }
 
   /**
@@ -81,7 +84,7 @@ final class TemplateWhispererManager {
 
     $fields = $this->getFields($entity);
 
-    /** @var FieldConfig $field_info */
+    /** @var \Drupal\Core\Field\FieldDefinitionInterface $field_info */
     foreach ($fields as $field_name => $field_info) {
       // Get the suggestions from this field.
       $suggestions[] = $this->getFieldSuggestions($entity, $field_name);
@@ -102,23 +105,20 @@ final class TemplateWhispererManager {
   protected function getFields(ContentEntityInterface $entity) {
     $field_list = [];
 
-    if ($entity instanceof ContentEntityInterface) {
+    // Get a list of the Template Whisperer field types.
+    $field_types = $this->fieldTypes();
 
-      // Get a list of the Template Whisperer field types.
-      $field_types = $this->fieldTypes();
+    // Get a list of the field definitions on this entity.
+    $definitions = $entity->getFieldDefinitions();
 
-      // Get a list of the field definitions on this entity.
-      $definitions = $entity->getFieldDefinitions();
+    // Iterate through all the fields looking for ones of Template Whisperer.
+    foreach ($definitions as $field_name => $definition) {
+      // Get the field type, ie: template_whisperer.
+      $field_type = $definition->getType();
 
-      // Iterate through all the fields looking for ones of Template Whisperer.
-      foreach ($definitions as $field_name => $definition) {
-        // Get the field type, ie: template_whisperer.
-        $field_type = $definition->getType();
-
-        // Check the field type against our list of fields.
-        if (in_array($field_type, $field_types)) {
-          $field_list[$field_name] = $definition;
-        }
+      // Check the field type against our list of fields.
+      if (in_array($field_type, $field_types)) {
+        $field_list[$field_name] = $definition;
       }
     }
 
@@ -142,6 +142,7 @@ final class TemplateWhispererManager {
       // Get value and break it into an array of suggestions with values.
       $target_id = $item->get('target_id')->getValue();
       if (!empty($target_id)) {
+        /** @var \Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntityInterface|null $whisperer */
         $whisperer = $this->entityTypeManager->getStorage('template_whisperer_suggestion')->load($target_id);
         if ($whisperer) {
           $suggestion = $whisperer->getSuggestion();

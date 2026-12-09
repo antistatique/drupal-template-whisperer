@@ -6,6 +6,7 @@ use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Entity\EntityStorageInterface;
 use Drupal\Core\Render\RenderContext;
 use Drupal\KernelTests\KernelTestBase;
+use Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntity;
 use Drupal\template_whisperer\TemplateWhispererSuggestionUsage;
 use Drupal\template_whisperer\TwigExtension\TwigExtension;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -121,6 +122,7 @@ class SuggestionUsageCacheTest extends KernelTestBase {
    * Tests the usage cache tag is invalidated when the usage changes.
    */
   public function testUsageChangesInvalidateTheSuggestionCacheTag(): void {
+    /** @var \Drupal\entity_test\Entity\EntityTest $entity */
     $entity = $this->storage('entity_test')->create([]);
 
     // A new entity using a suggestion.
@@ -155,7 +157,9 @@ class SuggestionUsageCacheTest extends KernelTestBase {
    */
   public function testSuggestionEntityChangesInvalidateTheSuggestionCacheTag(): void {
     $this->assertUsageInvalidations(['baz'], ['foo', 'bar'], function () {
-      $this->storage('template_whisperer_suggestion')->load('foo')->setSuggestion('baz')->save();
+      /** @var \Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntityInterface $suggestion */
+      $suggestion = $this->storage('template_whisperer_suggestion')->load('foo');
+      $suggestion->setSuggestion('baz')->save();
     });
   }
 
@@ -170,7 +174,7 @@ class SuggestionUsageCacheTest extends KernelTestBase {
     $usage = $this->container->get('template_whisperer.suggestion.usage');
     $this->assertSame(['template_whisperer_suggestion_usage:foo'], $usage->getCacheTags('foo'));
 
-    $tags = $usage->getUsageCacheability($this->storage('template_whisperer_suggestion')->load('foo'))->getCacheTags();
+    $tags = $usage->getUsageCacheability(TemplateWhispererSuggestionEntity::load('foo'))->getCacheTags();
     sort($tags);
     $this->assertSame([
       'config:template_whisperer.template_whisperer_suggestion.foo',
@@ -220,6 +224,7 @@ class SuggestionUsageCacheTest extends KernelTestBase {
 
     // A new entity starts using a suggestion used by nothing when cached: no
     // entity cache tag was there to bubble.
+    /** @var \Drupal\entity_test\Entity\EntityTest $entity */
     $entity = $this->storage('entity_test')->create(['field_template_whisperer' => 'bar']);
     $entity->save();
     $this->assertSame('1|1', $this->renderCached());

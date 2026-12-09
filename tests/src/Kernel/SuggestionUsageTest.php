@@ -4,6 +4,7 @@ namespace Drupal\Tests\template_whisperer\Kernel;
 
 use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\KernelTests\KernelTestBase;
+use Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntity;
 use Drupal\template_whisperer\Plugin\Field\FieldType\TemplateWhispererFieldItem;
 use Drupal\template_whisperer\Plugin\Field\FieldType\TemplateWhispererFieldItemList;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -75,6 +76,7 @@ class SuggestionUsageTest extends KernelTestBase {
    *   The saved entity.
    */
   protected function createEntityUsing(string $suggestion): ContentEntityInterface {
+    /** @var \Drupal\Core\Entity\ContentEntityInterface $entity */
     $entity = $this->container->get('entity_type.manager')->getStorage('entity_test')->create([
       'field_template_whisperer' => $suggestion,
     ]);
@@ -87,54 +89,52 @@ class SuggestionUsageTest extends KernelTestBase {
    * Tests the usage follows the suggestion set on an entity.
    */
   public function testUsageFollowsTheFieldValue(): void {
-    $storage = $this->container->get('entity_type.manager')->getStorage('template_whisperer_suggestion');
     $usage = $this->container->get('template_whisperer.suggestion.usage');
 
     $entity = $this->createEntityUsing('foo');
-    $this->assertSame(1, $usage->countUsage($storage->load('foo')), 'Usage of the "foo" suggestion.');
-    $this->assertSame(0, $usage->countUsage($storage->load('bar')), 'Usage of the "bar" suggestion.');
+    $this->assertSame(1, $usage->countUsage(TemplateWhispererSuggestionEntity::load('foo')), 'Usage of the "foo" suggestion.');
+    $this->assertSame(0, $usage->countUsage(TemplateWhispererSuggestionEntity::load('bar')), 'Usage of the "bar" suggestion.');
 
     // Saving without changing the suggestion.
     $entity->set('name', 'renamed')->save();
-    $this->assertSame(1, $usage->countUsage($storage->load('foo')), 'Usage of the "foo" suggestion.');
-    $this->assertSame(0, $usage->countUsage($storage->load('bar')), 'Usage of the "bar" suggestion.');
+    $this->assertSame(1, $usage->countUsage(TemplateWhispererSuggestionEntity::load('foo')), 'Usage of the "foo" suggestion.');
+    $this->assertSame(0, $usage->countUsage(TemplateWhispererSuggestionEntity::load('bar')), 'Usage of the "bar" suggestion.');
 
     // Switching from a suggestion to another one.
     $entity->set('field_template_whisperer', 'bar')->save();
-    $this->assertSame(0, $usage->countUsage($storage->load('foo')), 'Usage of the "foo" suggestion.');
-    $this->assertSame(1, $usage->countUsage($storage->load('bar')), 'Usage of the "bar" suggestion.');
+    $this->assertSame(0, $usage->countUsage(TemplateWhispererSuggestionEntity::load('foo')), 'Usage of the "foo" suggestion.');
+    $this->assertSame(1, $usage->countUsage(TemplateWhispererSuggestionEntity::load('bar')), 'Usage of the "bar" suggestion.');
 
     // Deleting the entity.
     $entity->delete();
-    $this->assertSame(0, $usage->countUsage($storage->load('foo')), 'Usage of the "foo" suggestion.');
-    $this->assertSame(0, $usage->countUsage($storage->load('bar')), 'Usage of the "bar" suggestion.');
+    $this->assertSame(0, $usage->countUsage(TemplateWhispererSuggestionEntity::load('foo')), 'Usage of the "foo" suggestion.');
+    $this->assertSame(0, $usage->countUsage(TemplateWhispererSuggestionEntity::load('bar')), 'Usage of the "bar" suggestion.');
   }
 
   /**
    * Tests the usage is released when the field is emptied.
    */
   public function testUsageIsReleasedWhenTheFieldIsEmptied(): void {
-    $storage = $this->container->get('entity_type.manager')->getStorage('template_whisperer_suggestion');
     $usage = $this->container->get('template_whisperer.suggestion.usage');
 
     $entity = $this->createEntityUsing('foo');
     $this->createEntityUsing('foo');
-    $this->assertSame(2, $usage->countUsage($storage->load('foo')), 'Usage of the "foo" suggestion.');
-    $this->assertSame(0, $usage->countUsage($storage->load('bar')), 'Usage of the "bar" suggestion.');
+    $this->assertSame(2, $usage->countUsage(TemplateWhispererSuggestionEntity::load('foo')), 'Usage of the "foo" suggestion.');
+    $this->assertSame(0, $usage->countUsage(TemplateWhispererSuggestionEntity::load('bar')), 'Usage of the "bar" suggestion.');
 
     $entity->set('field_template_whisperer', NULL)->save();
-    $this->assertSame(1, $usage->countUsage($storage->load('foo')), 'Usage of the "foo" suggestion.');
-    $this->assertSame(0, $usage->countUsage($storage->load('bar')), 'Usage of the "bar" suggestion.');
+    $this->assertSame(1, $usage->countUsage(TemplateWhispererSuggestionEntity::load('foo')), 'Usage of the "foo" suggestion.');
+    $this->assertSame(0, $usage->countUsage(TemplateWhispererSuggestionEntity::load('bar')), 'Usage of the "bar" suggestion.');
 
     // Saving again an already emptied field releases nothing more.
     $entity->save();
-    $this->assertSame(1, $usage->countUsage($storage->load('foo')), 'Usage of the "foo" suggestion.');
-    $this->assertSame(0, $usage->countUsage($storage->load('bar')), 'Usage of the "bar" suggestion.');
+    $this->assertSame(1, $usage->countUsage(TemplateWhispererSuggestionEntity::load('foo')), 'Usage of the "foo" suggestion.');
+    $this->assertSame(0, $usage->countUsage(TemplateWhispererSuggestionEntity::load('bar')), 'Usage of the "bar" suggestion.');
 
     // The suggestion can be used again afterwards.
     $entity->set('field_template_whisperer', 'foo')->save();
-    $this->assertSame(2, $usage->countUsage($storage->load('foo')), 'Usage of the "foo" suggestion.');
-    $this->assertSame(0, $usage->countUsage($storage->load('bar')), 'Usage of the "bar" suggestion.');
+    $this->assertSame(2, $usage->countUsage(TemplateWhispererSuggestionEntity::load('foo')), 'Usage of the "foo" suggestion.');
+    $this->assertSame(0, $usage->countUsage(TemplateWhispererSuggestionEntity::load('bar')), 'Usage of the "bar" suggestion.');
   }
 
   /**
@@ -153,16 +153,16 @@ class SuggestionUsageTest extends KernelTestBase {
 
     // Emptying the field.
     $entity = $this->createEntityUsing('donation');
-    $this->assertSame(1, $usage->countUsage($storage->load('donation')), 'Usage of the "donation" suggestion.');
+    $this->assertSame(1, $usage->countUsage(TemplateWhispererSuggestionEntity::load('donation')), 'Usage of the "donation" suggestion.');
     $entity->set('field_template_whisperer', NULL)->save();
-    $this->assertSame(0, $usage->countUsage($storage->load('donation')), 'Usage of the "donation" suggestion.');
+    $this->assertSame(0, $usage->countUsage(TemplateWhispererSuggestionEntity::load('donation')), 'Usage of the "donation" suggestion.');
 
     // Switching to another suggestion.
     $entity->set('field_template_whisperer', 'donation')->save();
-    $this->assertSame(1, $usage->countUsage($storage->load('donation')), 'Usage of the "donation" suggestion.');
+    $this->assertSame(1, $usage->countUsage(TemplateWhispererSuggestionEntity::load('donation')), 'Usage of the "donation" suggestion.');
     $entity->set('field_template_whisperer', 'foo')->save();
-    $this->assertSame(0, $usage->countUsage($storage->load('donation')), 'Usage of the "donation" suggestion.');
-    $this->assertSame(1, $usage->countUsage($storage->load('foo')), 'Usage of the "foo" suggestion.');
+    $this->assertSame(0, $usage->countUsage(TemplateWhispererSuggestionEntity::load('donation')), 'Usage of the "donation" suggestion.');
+    $this->assertSame(1, $usage->countUsage(TemplateWhispererSuggestionEntity::load('foo')), 'Usage of the "foo" suggestion.');
   }
 
 }

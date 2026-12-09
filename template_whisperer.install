@@ -79,7 +79,7 @@ function template_whisperer_schema() {
 /**
  * Migrate the permission `administer the template whisperer field` to roles.
  */
-function template_whisperer_update_8001(&$sandbox) {
+function template_whisperer_update_8001() {
   /** @var \Drupal\user\RoleInterface $roleStorage */
   $roleStorage = \Drupal::service('entity_type.manager')
     ->getStorage('user_role');
@@ -117,6 +117,6 @@ function template_whisperer_update_8001(&$sandbox) {
 /**
  * Remove the Template Whisperer listing views to use the Entity one.
  */
-function template_whisperer_update_8002(&$sandbox) {
+function template_whisperer_update_8002() {
   \Drupal::configFactory()->getEditable('views.view.template_whisperer')->delete();
 }

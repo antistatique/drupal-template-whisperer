@@ -2,6 +2,7 @@
 
 namespace Drupal\Tests\template_whisperer\Functional;
 
+use Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntity;
 use Drupal\template_whisperer\Hook\TokenHook;
 use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\Attributes\Group;
@@ -55,17 +56,15 @@ class SuggestionTokenReplaceTest extends TemplateWhispererTestBase {
     // Create an article content type.
     $this->drupalCreateContentType(['type' => 'article', 'name' => 'Article']);
 
-    $suggestion_storage = $type_manager->getStorage('template_whisperer_suggestion');
-
     // Create a default Template Whisperer.
     // Set up our entity_type and user type for the field.
-    $this->suggestions['foo'] = $suggestion_storage->create([
+    $this->suggestions['foo'] = TemplateWhispererSuggestionEntity::create([
       'id'         => 'foo',
       'name'       => 'Foo',
       'suggestion' => 'foo',
     ]);
     $this->suggestions['foo']->save();
-    $this->suggestions['bar'] = $suggestion_storage->create([
+    $this->suggestions['bar'] = TemplateWhispererSuggestionEntity::create([
       'id'         => 'bar',
       'name'       => 'Bar',
       'suggestion' => 'bar',

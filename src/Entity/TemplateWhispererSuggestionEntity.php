@@ -51,6 +51,13 @@ use Drupal\template_whisperer\TemplateWhispererSuggestionUsage;
 class TemplateWhispererSuggestionEntity extends ConfigEntityBase implements TemplateWhispererSuggestionEntityInterface {
 
   /**
+   * The suggestion entity ID.
+   *
+   * @var string
+   */
+  protected $id;
+
+  /**
    * The name used in the Admin UI.
    *
    * @var string
@@ -113,6 +120,7 @@ class TemplateWhispererSuggestionEntity extends ConfigEntityBase implements Temp
     parent::preDelete($storage, $entities);
 
     $twSuggestionUsage = static::getSuggestionUsage();
+    /** @var \Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntityInterface[] $entities */
     foreach ($entities as $entity) {
       // Delete all remaining references to this suggestion.
       $suggestion_usage = $twSuggestionUsage->listUsage($entity);
