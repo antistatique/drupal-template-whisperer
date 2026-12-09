@@ -2,15 +2,16 @@
 
 namespace Drupal\Tests\template_whisperer\Functional;
 
-use PHPUnit\Framework\Attributes\CoversFunction;
+use Drupal\template_whisperer\Hook\TokenHook;
+use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Check suggestion tokens replacement.
  */
-#[CoversFunction('template_whisperer_token_info')]
-#[CoversFunction('template_whisperer_tokens')]
+#[CoversMethod(TokenHook::class, 'tokenInfo')]
+#[CoversMethod(TokenHook::class, 'tokens')]
 #[Group('template_whisperer_functional_token')]
 #[Group('template_whisperer_functional')]
 #[Group('template_whisperer')]
