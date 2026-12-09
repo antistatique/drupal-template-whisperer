@@ -15,7 +15,11 @@ final class FieldCardinalityHook {
    */
   #[Hook('form_field_storage_config_edit_form_alter')]
   public function formFieldStorageConfigEditFormAlter(&$form, FormStateInterface $form_state): void {
-    if ($form_state->getFormObject()->getEntity()->getType() == 'template_whisperer') {
+    /** @var \Drupal\Core\Entity\EntityFormInterface $form_object */
+    $form_object = $form_state->getFormObject();
+    /** @var \Drupal\field\FieldStorageConfigInterface $field_storage */
+    $field_storage = $form_object->getEntity();
+    if ($field_storage->getType() == 'template_whisperer') {
       // Hide the cardinality field.
       $form['cardinality_container']['#access'] = FALSE;
       $form['cardinality_container']['#disabled'] = TRUE;

@@ -35,7 +35,7 @@ class FieldTemplateWhispererTest extends FieldKernelTestBase {
   /**
    * Collection of  Template Whisperer test entites.
    *
-   * @var Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntity[]
+   * @var \Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntity[]
    */
   private $suggestions;
 
@@ -100,6 +100,7 @@ class FieldTemplateWhispererTest extends FieldKernelTestBase {
   public function testTemaplteWhispererFieldItem() {
     // Verify entity creation.
     $type_manager = $this->container->get('entity_type.manager');
+    /** @var \Drupal\entity_test\Entity\EntityTest $entity */
     $entity = $type_manager->getStorage('entity_test')->create([]);
 
     $target_id = $this->suggestions['foo']->getSuggestion();
@@ -108,12 +109,13 @@ class FieldTemplateWhispererTest extends FieldKernelTestBase {
 
     // Verify entity has been created properly.
     $id = $entity->id();
+    /** @var \Drupal\entity_test\Entity\EntityTest $entity */
     $entity = $type_manager->getStorage('entity_test')->load($id);
 
     $this->assertTrue($entity->field_template_whisperer instanceof FieldItemListInterface, 'Field implements interface.');
     $this->assertTrue($entity->field_template_whisperer[0] instanceof FieldItemInterface, 'Field item implements interface.');
     $this->assertEquals($entity->field_template_whisperer->target_id, $target_id);
-    $this->assertEquals($entity->field_template_whisperer[0]->target_id, $target_id);
+    $this->assertEquals($entity->field_template_whisperer[0]->get('target_id')->getValue(), $target_id);
 
     // Verify changing the field's value.
     $new_target_id = $this->suggestions['bar']->getSuggestion();
@@ -122,9 +124,10 @@ class FieldTemplateWhispererTest extends FieldKernelTestBase {
 
     // Read changed entity and assert changed values.
     $entity->save();
+    /** @var \Drupal\entity_test\Entity\EntityTest $entity */
     $entity = $type_manager->getStorage('entity_test')->load($id);
     $this->assertEquals($entity->field_template_whisperer->target_id, $target_id);
-    $this->assertEquals($entity->field_template_whisperer[0]->target_id, $target_id);
+    $this->assertEquals($entity->field_template_whisperer[0]->get('target_id')->getValue(), $target_id);
   }
 
   /**
@@ -134,6 +137,7 @@ class FieldTemplateWhispererTest extends FieldKernelTestBase {
   public function testTemaplteWhispererFieldAccess($permissions, $scenarios) {
     // Create and entity with a template whisperer value.
     $type_manager = $this->container->get('entity_type.manager');
+    /** @var \Drupal\entity_test\Entity\EntityTest $entity */
     $entity = $type_manager->getStorage('entity_test')->create([]);
     $target_id = $this->suggestions['foo']->getSuggestion();
     $entity->field_template_whisperer->target_id = $target_id;

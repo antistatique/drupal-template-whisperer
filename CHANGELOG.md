@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - refactor(services): autowire the services and alias them by class name
 - refactor(hooks): let core register the hook classes as services
 - docs(twig): document tw_suggestion_entities() as returning usages
+- chore(phpstan): raise the analysis to level 2
 
 ### Removed
 - ci: remove PHP Copy/Paste Detector (phpcpd)

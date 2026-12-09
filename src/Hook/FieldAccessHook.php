@@ -32,12 +32,12 @@ final class FieldAccessHook {
     if ($account->hasPermission('bypass node access')) {
       return AccessResult::allowed();
     }
-    if ($account->hasPermission('administer content types', $account)) {
+    if ($account->hasPermission('administer content types')) {
       return AccessResult::allowed();
     }
 
     // For anyone else, it depends on the account permissions.
-    if ($account->hasPermission('administer the template whisperer field', $account)) {
+    if ($account->hasPermission('administer the template whisperer field')) {
       return AccessResult::allowed();
     }
 

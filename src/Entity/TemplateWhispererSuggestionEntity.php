@@ -51,6 +51,13 @@ use Drupal\template_whisperer\TemplateWhispererSuggestionUsage;
 class TemplateWhispererSuggestionEntity extends ConfigEntityBase implements TemplateWhispererSuggestionEntityInterface {
 
   /**
+   * The suggestion entity ID.
+   *
+   * @var string
+   */
+  protected $id;
+
+  /**
    * The name used in the Admin UI.
    *
    * @var string

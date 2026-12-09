@@ -35,7 +35,7 @@ class UiFieldTest extends TemplateWhispererTestBase {
   /**
    * The article Node for the test.
    *
-   * @var \Drupal\node\Node
+   * @var \Drupal\node\NodeInterface
    */
   protected $article;
 

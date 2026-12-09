@@ -93,7 +93,10 @@ class TemplateWhispererFieldItem extends FieldItemBase {
   public function fieldSettingsForm(array $form, FormStateInterface $form_state) {
     $element = [];
 
-    $field = $form_state->getFormObject()->getEntity();
+    /** @var \Drupal\Core\Entity\EntityFormInterface $form_object */
+    $form_object = $form_state->getFormObject();
+    /** @var \Drupal\field\FieldConfigInterface $field */
+    $field = $form_object->getEntity();
     $settings = $this->getSettings();
 
     $whisperers = $this->getTemplateWhispererManager()->getList();
@@ -148,7 +151,9 @@ class TemplateWhispererFieldItem extends FieldItemBase {
       $field_name = $this->getFieldDefinition()->getName();
       $original_ids = [];
       $langcode = $this->getLangcode();
-      $original = $entity->original;
+      // The original property is replaced by getOriginal() since Drupal 11.2.
+      // @phpstan-ignore property.notFound
+      $original = method_exists($entity, 'getOriginal') ? $entity->getOriginal() : $entity->original;
       if ($original && $original->hasTranslation($langcode)) {
         $original_items = $original->getTranslation($langcode)->{$field_name};
         foreach ($original_items as $item) {
@@ -188,6 +193,7 @@ class TemplateWhispererFieldItem extends FieldItemBase {
    */
   public function delete() {
     parent::delete();
+    /** @var \Drupal\Core\Entity\ContentEntityInterface $entity */
     $entity = $this->getEntity();
 
     $twSuggestionUsage = $this->getSuggestionUsage();

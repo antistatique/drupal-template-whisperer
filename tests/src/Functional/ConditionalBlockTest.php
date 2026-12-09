@@ -80,8 +80,6 @@ class ConditionalBlockTest extends TemplateWhispererTestBase {
    */
   protected function setUp(): void {
     parent::setUp();
-
-    /** @var \Drupal\Core\Entity\EntityTypeManager $entityTypeManager */
     $this->entityTypeManager = $this->container->get('entity_type.manager');
 
     // Create and log in an administrative user.

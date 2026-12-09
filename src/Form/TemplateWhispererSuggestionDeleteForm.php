@@ -14,6 +14,13 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 final class TemplateWhispererSuggestionDeleteForm extends EntityConfirmFormBase {
 
   /**
+   * The Template Whisperer suggestion entity.
+   *
+   * @var \Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntityInterface
+   */
+  protected $entity;
+
+  /**
    * Class constructor.
    */
   public function __construct(protected TemplateWhispererSuggestionUsage $twSuggestionUsage) {

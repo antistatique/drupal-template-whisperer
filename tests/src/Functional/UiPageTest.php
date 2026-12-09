@@ -44,8 +44,6 @@ class UiPageTest extends TemplateWhispererTestBase {
    */
   protected function setUp(): void {
     parent::setUp();
-
-    /** @var \Drupal\Core\Entity\EntityTypeManager $entityTypeManager */
     $this->entityTypeManager = $this->container->get('entity_type.manager');
 
     // Create an page content type.

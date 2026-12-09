@@ -93,7 +93,7 @@ final class TemplateWhispererSuggestionForm extends EntityForm {
     /** @var \Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntity $entity */
     $entity = $this->buildEntity($form, $form_state);
 
-    $entity->id = trim($entity->suggestion);
+    $entity->set('id', trim($entity->getSuggestion()));
     $status = $entity->save();
 
     switch ($status) {

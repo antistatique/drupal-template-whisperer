@@ -57,6 +57,7 @@ final class TemplateWhispererSuggestionListBuilder extends ConfigEntityListBuild
    * {@inheritdoc}
    */
   public function buildRow(EntityInterface $entity) {
+    /** @var \Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntityInterface $entity */
     $row = [];
     $row['name'] = [
       'data' => $entity->getName(),

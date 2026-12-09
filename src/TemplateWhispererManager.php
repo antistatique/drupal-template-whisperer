@@ -36,6 +36,7 @@ final class TemplateWhispererManager {
       ->execute();
 
     if (!empty($ids)) {
+      /** @var \Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntityInterface[] $entities */
       $entities = $storage->loadMultiple($ids);
 
       foreach ($entities as $entity) {
@@ -81,7 +82,7 @@ final class TemplateWhispererManager {
 
     $fields = $this->getFields($entity);
 
-    /** @var FieldConfig $field_info */
+    /** @var \Drupal\Core\Field\FieldDefinitionInterface $field_info */
     foreach ($fields as $field_name => $field_info) {
       // Get the suggestions from this field.
       $suggestions[] = $this->getFieldSuggestions($entity, $field_name);
@@ -142,6 +143,7 @@ final class TemplateWhispererManager {
       // Get value and break it into an array of suggestions with values.
       $target_id = $item->get('target_id')->getValue();
       if (!empty($target_id)) {
+        /** @var \Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntityInterface|null $whisperer */
         $whisperer = $this->entityTypeManager->getStorage('template_whisperer_suggestion')->load($target_id);
         if ($whisperer) {
           $suggestion = $whisperer->getSuggestion();
