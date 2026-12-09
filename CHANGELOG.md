@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - feat(cache): bubble the suggestion usage cacheability from the `tw_suggestion_entities()` Twig function and the `suggestion-lookup` tokens
 - feat(cache): expose the suggestion usage cacheability to PHP callers with `TemplateWhispererSuggestionUsage::getUsageCacheability()`
 
+### Changed
+- docs(readme): update the PHP requirements
+
 ### Fixed
 - fix(field): release the suggestion usage when the Template Whisperer field of an entity is emptied
 
