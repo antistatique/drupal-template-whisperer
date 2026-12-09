@@ -17,8 +17,6 @@ interesed
 invalide
 libbz
 passowrd
-PHPCPD
-phpcpd
 reseting
 rulesets
 setted
