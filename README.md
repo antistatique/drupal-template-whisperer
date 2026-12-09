@@ -85,7 +85,11 @@ Template Whisperer is available for Drupal 10.5+, Drupal 11 and Drupal 12 !
 The Drupal version of Template Whisperer requires nothing !
 Feel free to use it.
 
-Template Whisperer requires PHP 7.0+ to works properly. We recommend updating to at least PHP 8.1 if possible.
+Template Whisperer follows the PHP requirements of Drupal core:
+
+- Drupal `10.5+` (Template Whisperer `4.0.x`) requires PHP `8.1+`.
+- Drupal `11.x` (Template Whisperer `4.x`) requires PHP `8.3+`.
+- Drupal `12.x` (Template Whisperer `4.x`) requires PHP `8.5+`.
 
 ## Supporting organizations
 
