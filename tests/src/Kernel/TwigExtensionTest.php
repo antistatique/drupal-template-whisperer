@@ -3,7 +3,6 @@
 namespace Drupal\Tests\template_whisperer\Kernel;
 
 use Drupal\KernelTests\KernelTestBase;
-use Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntityInterface;
 use Drupal\template_whisperer\TwigExtension\TwigExtension;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\CoversMethod;
@@ -110,9 +109,8 @@ class TwigExtensionTest extends KernelTestBase {
     $extension = \Drupal::service('template_whisperer.twig.extension');
 
     $suggestions = $extension->getEntitiesFromSuggestion('bar');
-    $this->assertIsArray($suggestions);
     $this->assertCount(1, $suggestions);
-    $this->containsOnlyInstancesOf(TemplateWhispererSuggestionEntityInterface::class);
+    $this->assertContainsOnlyInstancesOf(\stdClass::class, $suggestions);
   }
 
   /**
@@ -122,9 +120,8 @@ class TwigExtensionTest extends KernelTestBase {
     /** @var \Drupal\template_whisperer\TwigExtension\TwigExtension $extension */
     $extension = \Drupal::service('template_whisperer.twig.extension');
     $suggestions = $extension->getEntitiesFromSuggestion('foo');
-    $this->assertIsArray($suggestions);
     $this->assertCount(2, $suggestions);
-    $this->containsOnlyInstancesOf(TemplateWhispererSuggestionEntityInterface::class);
+    $this->assertContainsOnlyInstancesOf(\stdClass::class, $suggestions);
   }
 
   /**
@@ -134,7 +131,6 @@ class TwigExtensionTest extends KernelTestBase {
     /** @var \Drupal\template_whisperer\TwigExtension\TwigExtension $extension */
     $extension = \Drupal::service('template_whisperer.twig.extension');
     $suggestions = $extension->getEntitiesFromSuggestion($this->randomString(16));
-    $this->assertIsArray($suggestions);
     $this->assertEmpty($suggestions);
   }
 

@@ -105,23 +105,20 @@ final class TemplateWhispererManager {
   protected function getFields(ContentEntityInterface $entity) {
     $field_list = [];
 
-    if ($entity instanceof ContentEntityInterface) {
+    // Get a list of the Template Whisperer field types.
+    $field_types = $this->fieldTypes();
 
-      // Get a list of the Template Whisperer field types.
-      $field_types = $this->fieldTypes();
+    // Get a list of the field definitions on this entity.
+    $definitions = $entity->getFieldDefinitions();
 
-      // Get a list of the field definitions on this entity.
-      $definitions = $entity->getFieldDefinitions();
+    // Iterate through all the fields looking for ones of Template Whisperer.
+    foreach ($definitions as $field_name => $definition) {
+      // Get the field type, ie: template_whisperer.
+      $field_type = $definition->getType();
 
-      // Iterate through all the fields looking for ones of Template Whisperer.
-      foreach ($definitions as $field_name => $definition) {
-        // Get the field type, ie: template_whisperer.
-        $field_type = $definition->getType();
-
-        // Check the field type against our list of fields.
-        if (in_array($field_type, $field_types)) {
-          $field_list[$field_name] = $definition;
-        }
+      // Check the field type against our list of fields.
+      if (in_array($field_type, $field_types)) {
+        $field_list[$field_name] = $definition;
       }
     }
 

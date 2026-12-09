@@ -3,7 +3,6 @@
 namespace Drupal\Tests\template_whisperer\Kernel;
 
 use Drupal\Core\Field\FieldItemInterface;
-use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Tests\field\Kernel\FieldKernelTestBase;
 use Drupal\Tests\user\Traits\UserCreationTrait;
 use Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntity;
@@ -113,8 +112,7 @@ class FieldTemplateWhispererTest extends FieldKernelTestBase {
     /** @var \Drupal\entity_test\Entity\EntityTest $entity */
     $entity = $type_manager->getStorage('entity_test')->load($id);
 
-    $this->assertTrue($entity->field_template_whisperer instanceof FieldItemListInterface, 'Field implements interface.');
-    $this->assertTrue($entity->field_template_whisperer[0] instanceof FieldItemInterface, 'Field item implements interface.');
+    $this->assertInstanceOf(FieldItemInterface::class, $entity->field_template_whisperer[0], 'Field item implements interface.');
     $this->assertEquals($entity->field_template_whisperer->target_id, $target_id);
     $this->assertEquals($entity->field_template_whisperer[0]->get('target_id')->getValue(), $target_id);
 

@@ -28,7 +28,7 @@ class TemplateWhispererFieldItemList extends FieldItemList {
     $entity = $this->getEntity();
     $langcode = $this->getLangcode();
     // The original property is replaced by getOriginal() since Drupal 11.2.
-    // @phpstan-ignore property.notFound
+    // @phpstan-ignore property.notFound, function.alreadyNarrowedType
     $original = method_exists($entity, 'getOriginal') ? $entity->getOriginal() : $entity->original;
     if (!$original || !$original->hasTranslation($langcode)) {
       return $result;
