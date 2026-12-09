@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - docs(readme): update the PHP requirements
 - refactor(services): autowire the services and alias them by class name
+- refactor(hooks): let core register the hook classes as services
 
 ### Removed
 - ci: remove PHP Copy/Paste Detector (phpcpd)
