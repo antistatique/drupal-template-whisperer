@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - chore(phpstan): raise the analysis to level 2
 - chore(phpstan): raise the analysis to level 3
 - chore(phpstan): raise the analysis to level 4
+- chore(phpstan): raise the analysis to level 5
 
 ### Removed
 - ci: remove PHP Copy/Paste Detector (phpcpd)

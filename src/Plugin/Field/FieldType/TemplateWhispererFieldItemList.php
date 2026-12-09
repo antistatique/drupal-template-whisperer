@@ -40,6 +40,7 @@ class TemplateWhispererFieldItemList extends FieldItemList {
     $twSuggestionUsage = $this->getSuggestionUsage();
 
     foreach ($original->getTranslation($langcode)->get($this->getName()) as $item) {
+      /** @var \Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntityInterface|null $suggestion */
       $suggestion = $item->target_id ? $twSuggestionStorage->load($item->target_id) : NULL;
       if ($suggestion) {
         $twSuggestionUsage->delete($suggestion, 'template_whisperer', $entity->getEntityTypeId(), $entity->id());

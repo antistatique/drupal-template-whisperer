@@ -168,6 +168,7 @@ class TemplateWhispererFieldItem extends FieldItemBase {
         foreach ($removed_ids as $removed_id) {
           // The field stores the ID of the suggestion entity, which may
           // differ from its suggestion.
+          /** @var \Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntityInterface|null $removed_suggestion */
           $removed_suggestion = $this->getSuggestionStorage()->load($removed_id);
 
           if ($removed_suggestion) {

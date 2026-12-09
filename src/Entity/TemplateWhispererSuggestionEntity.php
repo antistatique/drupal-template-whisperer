@@ -120,6 +120,7 @@ class TemplateWhispererSuggestionEntity extends ConfigEntityBase implements Temp
     parent::preDelete($storage, $entities);
 
     $twSuggestionUsage = static::getSuggestionUsage();
+    /** @var \Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntityInterface[] $entities */
     foreach ($entities as $entity) {
       // Delete all remaining references to this suggestion.
       $suggestion_usage = $twSuggestionUsage->listUsage($entity);

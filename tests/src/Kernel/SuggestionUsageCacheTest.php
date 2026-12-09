@@ -6,6 +6,7 @@ use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Entity\EntityStorageInterface;
 use Drupal\Core\Render\RenderContext;
 use Drupal\KernelTests\KernelTestBase;
+use Drupal\template_whisperer\Entity\TemplateWhispererSuggestionEntity;
 use Drupal\template_whisperer\TemplateWhispererSuggestionUsage;
 use Drupal\template_whisperer\TwigExtension\TwigExtension;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -173,7 +174,7 @@ class SuggestionUsageCacheTest extends KernelTestBase {
     $usage = $this->container->get('template_whisperer.suggestion.usage');
     $this->assertSame(['template_whisperer_suggestion_usage:foo'], $usage->getCacheTags('foo'));
 
-    $tags = $usage->getUsageCacheability($this->storage('template_whisperer_suggestion')->load('foo'))->getCacheTags();
+    $tags = $usage->getUsageCacheability(TemplateWhispererSuggestionEntity::load('foo'))->getCacheTags();
     sort($tags);
     $this->assertSame([
       'config:template_whisperer.template_whisperer_suggestion.foo',
