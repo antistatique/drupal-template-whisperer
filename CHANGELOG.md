@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [4.1.4] - 2026-12-10
 ### Added
 - feat(cache): add the `template_whisperer_suggestion_usage:<suggestion>` cache tag, invalidated when an entity starts or stops using a suggestion
 - feat(cache): bubble the suggestion usage cacheability from the `tw_suggestion_entities()` Twig function and the `suggestion-lookup` tokens
@@ -252,6 +254,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - First draft.
 
 [Unreleased]: https://github.com/antistatique/drupal-template-whisperer/compare/4.1.3...HEAD
+[4.1.4]: https://github.com/antistatique/drupal-template-whisperer/compare/4.1.3...4.1.4
 [4.1.3]: https://github.com/antistatique/drupal-template-whisperer/compare/4.1.2...4.1.3
 [4.1.2]: https://github.com/antistatique/drupal-template-whisperer/compare/4.1.1...4.1.2
 [4.1.1]: https://github.com/antistatique/drupal-template-whisperer/compare/4.1.0...4.1.1
