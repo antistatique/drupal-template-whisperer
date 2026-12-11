@@ -12,15 +12,12 @@ jobs:
 
     strategy:
       matrix:
-        drupal_version: ['11.1', '11.2', '11.3', '11.4']
+        drupal_version: ['11.1', '11.2', '11.3', '11.4', '11.5']
         module: ['template_whisperer']
         experimental: [ false ]
-        # Enable once the wengerk/drupal-for-contrib:11.5 image is published.
+        # Enable once the wengerk/drupal-for-contrib:11.6 image is published.
 #         include:
-#           - drupal_version: '11.5'
-#             module: 'template_whisperer'
-#             experimental: true
-#           - drupal_version: '10.6'
+#           - drupal_version: '11.6'
 #             module: 'template_whisperer'
 #             experimental: true
 
@@ -47,15 +44,12 @@ jobs:
 
     strategy:
       matrix:
-        drupal_version: ['11.1', '11.2', '11.3', '11.4']
+        drupal_version: ['11.1', '11.2', '11.3', '11.4', '11.5']
         module: ['template_whisperer']
         experimental: [ false ]
-        # Enable once the wengerk/drupal-for-contrib:11.5 image is published.
+        # Enable once the wengerk/drupal-for-contrib:11.6 image is published.
 #         include:
-#           - drupal_version: '11.5'
-#             module: 'template_whisperer'
-#             experimental: true
-#           - drupal_version: '10.6'
+#           - drupal_version: '11.6'
 #             module: 'template_whisperer'
 #             experimental: true
 
@@ -84,7 +78,7 @@ jobs:
 
     strategy:
       matrix:
-        drupal_version: ['11.4']
+        drupal_version: ['11.5']
         module: ['template_whisperer']
 
     steps:
