@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ci: run Upgrade Status on Drupal 11.5
 - ci(gitlab): always run the next minor Drupal version
 - docs(gitlab-ci): refresh outdated Drupal versions in comments
+- ci: use the upgrade-status:analyze command name
 
 ## [4.1.4] - 2026-12-10
 ### Added
